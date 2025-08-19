@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🍲 Random Food Gallery</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9966, #ff5e62);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 2.5rem;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    .btn {
+      margin: 20px;
+      padding: 12px 24px;
+      background: #fff;
+      color: #ff5e62;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffebeb;
+      transform: scale(1.05);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 1000px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-bottom: 3px solid #ff5e62;
+      transition: transform 0.3s;
+    }
+
+    .card img:hover {
+      transform: scale(1.08);
+    }
+
+    .card p {
+      margin: 10px;
+      font-size: 1rem;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .loading {
+      font-size: 1.2rem;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍲 Random Food Gallery</h1>
+  <button class="btn" id="loadFood">Get Random Food</button>
+
+  <div id="loading" class="loading"></div>
+  <div class="gallery" id="gallery"></div>
+
+  <script>
+    const apiUrl = "https://foodish-api.com/api/";
+    const loadFoodBtn = document.getElementById("loadFood");
+    const gallery = document.getElementById("gallery");
+    const loading = document.getElementById("loading");
+
+    async function fetchFood() {
+      loading.textContent = "🍴 Cooking delicious food...";
+      try {
+        const response = await fetch(apiUrl);
+        const data = await response.json();
+        loading.textContent = "";
+
+        const card = document.createElement("div");
+        card.classList.add("card");
+        card.innerHTML = `
+          <img src="${data.image}" alt="Food" />
+          <p>Yummy dish for you 😋</p>
+        `;
+        gallery.prepend(card); // newest at top
+      } catch (error) {
+        loading.textContent = "⚠️ Error fetching food image!";
+      }
+    }
+
+    loadFoodBtn.addEventListener("click", fetchFood);
+
+    // Auto load one food on page load
+    window.addEventListener("DOMContentLoaded", fetchFood);
+  </script>
+</body>
+</html>
